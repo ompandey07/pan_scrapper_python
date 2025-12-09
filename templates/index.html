@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+    font-family: Arial;
+    background: #f1f1f1;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 450px;
+    background: white;
+    padding: 25px;
+    margin: 50px auto;
+    border: 2px solid black;
+}
+
+h2 {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    border: 2px solid black;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border: 2px solid black;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid black;
+    text-align: left;
+}
+
+.nodata {
+    color: red;
+    font-size: 18px;
+}
+
+.backbtn {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    border: 2px solid black;
+    padding: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+    </style>
+    <title>PAN Lookup</title>
+</head>
+<body>
+
+<div class="container">
+    <h2>PAN Search Tool</h2>
+    <form method="POST" action="/search">
+        <input type="text" name="pan" placeholder="Enter PAN number" required>
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+</body>
+</html>

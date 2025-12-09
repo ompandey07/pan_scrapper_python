@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+    <title>PAN Result</title>
+</head>
+<body>
+
+<div class="container">
+    <h2>PAN Details</h2>
+
+    {% if data %}
+    {% set panDetails = data.get('panDetails', [])[0] %}
+    {% set business = data.get('businessDetail', [])[0] %}
+    {% set regDetails = data.get('panRegistrationDetail', []) %}
+    {% set tax = data.get('panTaxClearance', [])[0] %}
+
+    <table>
+        <tr><td><strong>Office</strong></td><td>{{ panDetails.office_Name }}</td></tr>
+        <tr><td><strong>PAN</strong></td><td>{{ panDetails.pan }}</td></tr>
+        <tr><td><strong>Name</strong></td>
+            <td>{{ business.trade_Name_Nep }} ({{ business.trade_Name_Eng }})</td>
+        </tr>
+        <tr><td><strong>Telephone</strong></td><td>{{ panDetails.telephone }}</td></tr>
+        <tr><td><strong>Ward</strong></td><td>{{ panDetails.ward_No }}</td></tr>
+        <tr><td><strong>Street Name</strong></td><td>{{ panDetails.street_Name }}</td></tr>
+        <tr><td><strong>City Name</strong></td><td>{{ panDetails.vdc_Town }}</td></tr>
+    </table>
+
+    <h3 style="margin-top:30px">Registration Details</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Reg. Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in regDetails %}
+            <tr>
+                <td>
+                    {% if reg.acctType == 10 %}
+                        Income Tax
+                    {% elif reg.acctType == 0 %}
+                        VAT
+                    {% else %}
+                        Other
+                    {% endif %}
+                </td>
+                <td>{{ reg.registrationDate }}</td>
+                <td>{% if reg.accountStatus == "A" %} Active {% else %} {{ reg.accountStatus }} {% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if tax %}
+    <h3 style="margin-top:30px">Latest Tax Clearance</h3>
+    <table>
+        <tr>
+            <td><strong>Fiscal Year / Return Verified Date</strong></td>
+            <td>{{ tax.fiscal_Year }} / {{ tax.return_Verified_Date }}</td>
+        </tr>
+    </table>
+    {% endif %}
+
+    {% else %}
+    <p class="nodata">No details found.</p>
+    {% endif %}
+
+    <a href="/" class="backbtn">Search Again</a>
+</div>
+
+</body>
+</html>
